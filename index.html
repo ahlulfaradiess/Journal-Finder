@@ -88,6 +88,64 @@ header .ic:hover:not(:disabled){background:var(--card);box-shadow:var(--sh);tran
 .ig{display:inline-flex;align-items:center;gap:7px;margin-top:10px;padding:8px 14px;border-radius:99px;font-weight:600;font-size:.85rem;color:var(--ac);text-decoration:none;background:color-mix(in srgb,var(--ac) 10%,transparent)}
 .ig:hover{background:color-mix(in srgb,var(--ac) 18%,transparent)}
 .ig svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* ===== FLAT DESIGN: warna solid, tanpa bayangan & gradasi ===== */
+:root[data-theme="light"]{--bg:#eceff4;--card:#ffffff;--inp:#f2f4f8;--bd:#d9dee8;--ac:#4f46e5;--ac2:#4f46e5;--onc:#ffffff;--sh:none}
+:root[data-theme="dark"]{--bg:#12141c;--card:#1c1f2b;--inp:#14161f;--bd:#2b2f40;--ac:#8b8bff;--ac2:#8b8bff;--onc:#0b1220;--sh:none}
+@media(prefers-color-scheme:dark){:root:not([data-theme]){--bg:#12141c;--card:#1c1f2b;--inp:#14161f;--bd:#2b2f40;--ac:#8b8bff;--ac2:#8b8bff;--onc:#0b1220;--sh:none}}
+body{background-image:none}
+.logo{background:var(--ac);box-shadow:none;border-radius:12px}
+.logo svg{stroke:var(--onc)}
+h1 span{background:var(--ac);color:var(--onc);border-radius:6px}
+.card,details,.item{border:0;box-shadow:none;border-radius:12px}
+input,textarea{border:2px solid var(--bd);border-radius:8px}
+input:focus,textarea:focus{border-color:var(--ac);box-shadow:none}
+button{background:var(--ac);color:var(--onc);box-shadow:none;border-radius:8px}
+button:hover:not(:disabled){transform:none;box-shadow:none;filter:brightness(1.1)}
+button:active:not(:disabled){filter:brightness(.92)}
+button.g{background:transparent;color:var(--ac);border:2px solid var(--ac)}
+button.g:hover:not(:disabled){background:color-mix(in srgb,var(--ac) 12%,transparent);filter:none}
+header .ic{border:0;box-shadow:none;border-radius:10px;background:var(--card);color:var(--tx)}
+header .ic:hover:not(:disabled){background:var(--card);box-shadow:none;transform:none;filter:brightness(.96)}
+.h .acts button{border-radius:6px}
+#bar{border-radius:0;height:6px}
+#bar i{background:var(--ac);border-radius:0}
+.item::before{width:6px}
+.st{border-radius:6px;font-weight:700}
+.st.ok{background:var(--ok);color:var(--onc)}
+.st.warn{background:var(--warn);color:var(--onc)}
+.st.bad{background:var(--bad);color:var(--onc)}
+.st.mut,.st.wait{background:var(--bd);color:var(--tx)}
+.acts a{border-radius:6px;background:var(--ac);color:var(--onc)}
+.acts a:hover{background:var(--ac);filter:brightness(1.1)}
+.ig{border-radius:8px;background:var(--ac);color:var(--onc)}
+.ig:hover{background:var(--ac);filter:brightness(1.1)}
+
+/* ===== Tab & Generator APA ===== */
+[hidden]{display:none!important}
+.tabs{display:flex;gap:6px;margin:0 0 16px;padding:5px;background:var(--card);border-radius:12px}
+.tabs button{flex:1;background:transparent;color:var(--mut);padding:10px 8px;border-radius:8px}
+.tabs button:hover:not(:disabled){filter:none;background:color-mix(in srgb,var(--ac) 12%,transparent)}
+.tabs button.on,.tabs button.on:hover:not(:disabled){background:var(--ac);color:var(--onc);filter:none}
+select{width:100%;padding:12px 14px;border:2px solid var(--bd);border-radius:8px;background:var(--inp);color:var(--tx);font:inherit}
+select:focus{outline:0;border-color:var(--ac)}
+.chk{display:flex;align-items:center;gap:10px;text-transform:none;letter-spacing:0;font-size:.92rem;font-weight:500;color:var(--tx);cursor:pointer}
+.chk input{width:20px;height:20px;padding:0;flex:none;accent-color:var(--ac)}
+.ref{padding-left:2em;text-indent:-2em;word-break:break-word;line-height:1.65}
+.cite{margin:6px 0;font-size:.95rem;word-break:break-word}
+#p2 .card{margin-top:12px}
+#p2>.card:first-child{margin-top:0}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.cols label{margin-top:0!important}
+#rl .h:first-child{border-top:0}
+
+/* ===== Ringkas AI ===== */
+.tabs button{font-size:.9rem;padding:10px 4px}
+.sum h3{font-size:.8rem;text-transform:uppercase;letter-spacing:.04em;color:var(--ac);margin:16px 0 4px}
+.sum h3:first-child{margin-top:0}
+.sum p{margin:0 0 6px;word-break:break-word}
+.mini{background:transparent!important;padding:0!important;margin-top:14px}
+.mini summary{font-size:.85rem;color:var(--mut);font-weight:500}
 </style>
 </head>
 <body>
@@ -103,7 +161,9 @@ header .ic:hover:not(:disabled){background:var(--card);box-shadow:var(--sh);tran
     <svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
   </button>
 </header>
+<nav class="tabs"><button id="t1" class="on" type="button">Cari Jurnal</button><button id="t2" type="button">Generator APA</button><button id="t3" type="button">Ringkas AI</button></nav>
 
+<div id="p1">
 <section class="card">
   <label for="em">Email</label>
   <input id="em" type="email" placeholder="emailkamu@contoh.com" autocomplete="email">
@@ -126,6 +186,71 @@ header .ic:hover:not(:disabled){background:var(--card);box-shadow:var(--sh);tran
 </details>
 <div id="bar"><i></i></div>
 <div id="out"></div>
+</div>
+
+<div id="p2" hidden>
+<section class="card">
+  <label for="gq">DOI atau judul artikel</label>
+  <input id="gq" placeholder="10.1080/02640414.2020.1234567 atau judul artikel" autocomplete="off">
+  <p class="hint">Data diambil otomatis dari Crossref dan disusun dengan format APA edisi ke-7. Periksa lagi hasilnya sebelum dipakai.</p>
+  <label class="chk"><input type="checkbox" id="gsc"> Judul pakai huruf kecil (sentence case)</label>
+  <p class="hint">Aturan APA: hanya huruf pertama judul yang kapital. Nama orang dan tempat ikut jadi huruf kecil, jadi cek lagi.</p>
+  <div class="row"><button id="gfind">Buat APA</button><button id="gman" class="g">Isi manual</button></div>
+</section>
+
+<section class="card" id="gform" hidden>
+  <label for="mt">Jenis sumber</label>
+  <select id="mt"><option value="j">Artikel jurnal</option><option value="b">Buku</option><option value="w">Halaman web</option></select>
+  <label for="ma">Penulis (satu per baris, tulis: Belakang, Depan)</label>
+  <textarea id="ma" style="min-height:84px" placeholder="Smith, John&#10;Lee, Kim"></textarea>
+  <p class="hint">Kalau penulisnya lembaga, tulis nama lengkapnya tanpa koma.</p>
+  <label for="my">Tahun</label>
+  <input id="my" placeholder="2020 (kosongkan jika tidak ada)">
+  <div class="fld" data-t="w"><label for="md">Bulan dan tanggal (opsional)</label><input id="md" placeholder="March 5"></div>
+  <label for="mti">Judul</label>
+  <input id="mti">
+  <label for="mc" id="lmc">Nama jurnal</label>
+  <input id="mc">
+  <div class="fld" data-t="j"><div class="cols" style="margin-top:16px">
+    <div><label for="mv">Volume</label><input id="mv"></div>
+    <div><label for="mi">Nomor</label><input id="mi"></div>
+    <div><label for="mp">Halaman</label><input id="mp" placeholder="12-25"></div>
+  </div></div>
+  <div class="fld" data-t="b"><label for="me">Edisi (opsional)</label><input id="me" placeholder="2nd"></div>
+  <label for="mu">DOI atau tautan (opsional)</label>
+  <input id="mu">
+  <div class="row"><button id="gmake">Buat APA</button></div>
+</section>
+
+<div id="gres"></div>
+
+<details id="rd"><summary><span>Daftar pustaka saya (<span id="rn">0</span>)</span></summary>
+  <div id="rl"></div>
+  <div class="acts"><button id="rcp">Salin semua</button><button id="rclr" class="g">Kosongkan</button></div>
+</details>
+</div>
+<div id="p3" hidden>
+<section class="card">
+  <label for="sdoi">DOI artikel (untuk ambil abstrak otomatis)</label>
+  <input id="sdoi" placeholder="10.1080/02640414.2020.1234567" autocomplete="off">
+  <div class="row"><button id="sabs" class="g">Ambil abstrak</button><button id="spdf" class="g">Unggah PDF</button></div>
+  <input type="file" id="sfile" accept="application/pdf" hidden>
+  <p class="hint" id="sinfo">Ambil abstrak otomatis, unggah PDF jurnalnya, atau tempel teks sendiri di kolom bawah.</p>
+  <label for="sti">Judul (opsional)</label>
+  <input id="sti">
+  <label for="st">Teks yang akan dirangkum</label>
+  <textarea id="st" style="min-height:170px" placeholder="Tempel abstrak atau isi jurnal di sini…"></textarea>
+  <label for="sl">Bahasa rangkuman</label>
+  <select id="sl"><option value="id">Bahasa Indonesia</option><option value="en">English</option></select>
+  <details class="mini"><summary>Pengaturan lanjutan</summary>
+    <label for="sk">Kode akses (isi hanya jika diminta pemilik web)</label>
+    <input id="sk" type="password" autocomplete="off">
+  </details>
+  <div class="row"><button id="srun">Ringkas dengan AI</button></div>
+</section>
+<div id="sres"></div>
+</div>
+
 <footer>APA Source Finder · <b>By Ahlul</b> · hanya mengunduh jurnal gratis yang legal<br>
 <a class="ig" href="https://www.instagram.com/Ahllfrds" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6"/></svg>Kontak: Instagram @Ahllfrds</a></footer>
 </div>
@@ -232,6 +357,8 @@ function render(r,i){
   let acts='';
   if(r.pdf)acts+=`<button data-i="${i}">Unduh PDF</button>`;
   if(r.page)acts+=lnk(esc(r.page),'Buka halaman artikel (gratis)');
+  if(r.doi)acts+=`<button class="g" data-apa="${esc(r.doi)}">Buat APA</button>`;
+  if(r.doi)acts+=`<button class="g" data-sum="${esc(r.doi)}">Ringkas AI</button>`;
   if(r.k!=='wait'&&!r.pdf)acts+=lnk('https://scholar.google.com/scholar?q='+q,'Google Scholar')+lnk('https://garuda.kemdikbud.go.id/documents?q='+q,'Garuda')+lnk('https://core.ac.uk/search?q='+q,'CORE');
   el.innerHTML=`<b>${esc(r.judul||r.input)}</b><div class="st ${cls}">${esc(r.status)}</div>`+
     (r.doi?lnk('https://doi.org/'+esc(r.doi),'doi.org/'+esc(r.doi)):'')+
@@ -276,6 +403,321 @@ $('#hl').addEventListener('click',e=>{
 });
 $('#hclr').onclick=()=>{if(confirm('Hapus semua riwayat pencarian?')){saveH([]);renderH()}};
 renderH();
+
+
+/* ===== Generator APA ===== */
+//#PURE-START
+const strip=s=>new DOMParser().parseFromString(String(s||''),'text/html').body.textContent.replace(/\s+/g,' ').trim();
+const dot=s=>/[.?!]$/.test(s)?s:s+'.';
+function initials(g){
+  return (g||'').replace(/\./g,' ').split(/\s+/).filter(Boolean).map(w=>{
+    if(/^[A-Z]{2,3}$/.test(w))return w.split('').map(c=>c+'.').join(' ');
+    return w.split('-').map(x=>x.charAt(0).toUpperCase()+'.').join('-');
+  }).join(' ');
+}
+const fmtA=a=>a.org||(a.family+(a.given?', '+initials(a.given):''));
+function authorsRef(l){
+  const f=l.map(fmtA),n=f.length;
+  if(!n)return '';
+  if(n===1)return f[0];
+  if(n<=20)return f.slice(0,-1).join(', ')+', & '+f[n-1];
+  return f.slice(0,19).join(', ')+', . . . '+f[n-1];
+}
+const edName=a=>a.org||((initials(a.given)+' '+a.family).trim());
+function edList(l){const f=l.map(edName);return f.length<3?f.join(' & '):f.slice(0,-1).join(', ')+', & '+f[f.length-1]}
+function sentenceCase(t){
+  let cap=true;
+  return t.split(' ').map(x=>{
+    let r;
+    if(x.length>1&&/^[A-Z0-9][A-Z0-9\-\/&]*$/.test(x))r=x;
+    else if(/[A-Z]/.test(x.slice(1)))r=x;
+    else r=x.toLowerCase();
+    if(cap&&r)r=r.charAt(0).toUpperCase()+r.slice(1);
+    cap=/[:?!]$/.test(x);
+    return r;
+  }).join(' ');
+}
+function inText(m){
+  const n=m.authors.map(a=>a.org||a.family),y=m.year||'n.d.';
+  if(!n.length){
+    const t=(m.title||'').split(/\s+/).slice(0,4).join(' ').replace(/[:.,;?!]+$/,'');
+    const it=m.type==='book'||m.type==='web';
+    return it?{p:`(${t}, ${y})`,q:`${t} (${y})`}:{p:`("${t}," ${y})`,q:`"${t}" (${y})`};
+  }
+  if(n.length===1)return{p:`(${n[0]}, ${y})`,q:`${n[0]} (${y})`};
+  if(n.length===2)return{p:`(${n[0]} & ${n[1]}, ${y})`,q:`${n[0]} and ${n[1]} (${y})`};
+  return{p:`(${n[0]} et al., ${y})`,q:`${n[0]} et al. (${y})`};
+}
+function buildRef(m){
+  const e=esc,A=authorsRef(m.authors),y=e(m.year||'n.d.');
+  const date=`(${y}${m.dateExtra?', '+e(m.dateExtra):''}).`;
+  const tail=m.link?e(m.link):'';
+  const pg=m.pages?e(m.pages.replace(/\s*[-–—]+\s*/g,'–')):'';
+  const lead=A?e(dot(A))+' '+date:'';
+  const q=/[?!]$/.test(m.title||'');
+  let parts;
+  if(m.type==='book'){
+    const ed=m.edition?' ('+e(m.edition)+' ed.)':'';
+    const t=`<i>${e(m.title)}</i>${ed}${q&&!ed?'':'.'}`;
+    const pub=m.publisher&&m.publisher!==A?e(dot(m.publisher)):'';
+    parts=A?[lead,t,pub,tail]:[t,date,pub,tail];
+  }else if(m.type==='web'){
+    const t=`<i>${e(m.title)}</i>${q?'':'.'}`;
+    const site=m.container&&m.container!==A?e(dot(m.container)):'';
+    parts=A?[lead,t,site,tail]:[t,date,site,tail];
+  }else if(m.type==='chapter'){
+    const T=e(dot(m.title));
+    const ed=m.editors&&m.editors.length?`In ${e(edList(m.editors))} (Ed${m.editors.length>1?'s':''}.), `:'In ';
+    const bk=m.container?`${ed}<i>${e(m.container)}</i>${pg?' (pp. '+pg+')':''}.`:'';
+    const pub=m.publisher?e(dot(m.publisher)):'';
+    parts=A?[lead,T,bk,pub,tail]:[T,date,bk,pub,tail];
+  }else{
+    const T=e(dot(m.title));
+    const J=m.container?`<i>${e(m.container)}</i>`+(m.volume?`, <i>${e(m.volume)}</i>`:'')+(m.issue?`(${e(m.issue)})`:'')+(pg?`, ${pg}`:'')+'.':'';
+    parts=A?[lead,T,J,tail]:[T,date,J,tail];
+  }
+  return parts.filter(Boolean).join(' ');
+}
+function fromCR(m,sc){
+  const nm=a=>a.family?{family:a.family,given:a.given||''}:{org:a.name||''};
+  const au=(m.author||[]).map(nm).filter(a=>a.family||a.org);
+  const ed=(m.editor||[]).map(nm).filter(a=>a.family||a.org);
+  const d=(m['published-print']||m.issued||m['published-online']||{})['date-parts'];
+  const year=d&&d[0]&&d[0][0]?String(d[0][0]):'n.d.';
+  const t=m.type||'';
+  const type=t==='journal-article'?'journal':/^(book|monograph|edited-book|reference-book|book-set|book-series)$/.test(t)?'book':/^(book-chapter|book-section|proceedings-article|reference-entry)$/.test(t)?'chapter':'journal';
+  let title=strip((m.title||[''])[0]);
+  const sub=strip((m.subtitle||[''])[0]||'');
+  if(sub&&!title.toLowerCase().includes(sub.toLowerCase()))title+=': '+sub;
+  if(sc)title=sentenceCase(title);
+  return{type,authors:au,editors:ed,year,title,dateExtra:'',
+    container:strip((m['container-title']||[''])[0]),
+    volume:m.volume||'',issue:m.issue||'',pages:m.page||m['article-number']||'',
+    publisher:strip(m.publisher||''),edition:'',
+    link:m.DOI?'https://doi.org/'+m.DOI:(m.URL||'')};
+}
+//#PURE-END
+
+let cur=null;
+function showTab(n){
+  [1,2,3].forEach(i=>{$('#p'+i).hidden=i!==n;$('#t'+i).classList.toggle('on',i===n)});
+}
+$('#t1').onclick=()=>showTab(1);$('#t2').onclick=()=>showTab(2);$('#t3').onclick=()=>showTab(3);
+
+function flash(b,t){const o=b.dataset.o||b.textContent;b.dataset.o=o;b.textContent=t;clearTimeout(b._t);b._t=setTimeout(()=>{b.textContent=o},1700)}
+function legacyCopy(text){const t=document.createElement('textarea');t.value=text;t.style.cssText='position:fixed;opacity:0';document.body.appendChild(t);t.select();let ok=false;try{ok=document.execCommand('copy')}catch(e){}t.remove();return ok}
+async function copyRich(html,text,btn){
+  try{
+    if(window.ClipboardItem&&navigator.clipboard&&navigator.clipboard.write){
+      await navigator.clipboard.write([new ClipboardItem({'text/html':new Blob([html],{type:'text/html'}),'text/plain':new Blob([text],{type:'text/plain'})})]);
+      flash(btn,'Tersalin ✓');return;
+    }
+  }catch(e){}
+  try{await navigator.clipboard.writeText(text);flash(btn,'Tersalin ✓');return}catch(e){}
+  flash(btn,legacyCopy(text)?'Tersalin ✓':'Gagal menyalin');
+}
+
+function showRes(m,warn){
+  const html=buildRef(m),text=strip(html),it=inText(m);
+  cur={html,text};
+  $('#gres').innerHTML=`<section class="card">
+    ${warn?`<div class="st warn" style="margin:0 0 10px">${esc(warn)}</div>`:''}
+    <label>Daftar pustaka</label>
+    <div class="ref">${html}</div>
+    <label>Kutipan dalam teks</label>
+    <div class="cite"><span class="mut">Dalam kurung:</span> ${esc(it.p)}</div>
+    <div class="cite"><span class="mut">Naratif:</span> ${esc(it.q)}</div>
+    <p class="hint">${m.type==='journal'?'':'Format jenis sumber ini bisa berbeda-beda. '}Data otomatis bisa kurang tepat, jadi periksa nama penulis, huruf kapital, dan halaman.</p>
+    <div class="row"><button id="gcp">Salin</button><button id="gad" class="g">Tambah ke daftar pustaka</button></div>
+  </section>`;
+  $('#gcp').onclick=e=>copyRich(html,text,e.currentTarget);
+  $('#gad').onclick=e=>{addRef(html,text);flash(e.currentTarget,'Ditambahkan ✓')};
+}
+
+async function gLookup(){
+  const q=$('#gq').value.trim();if(!q)return;
+  const em=$('#em').value.trim(),mt=/^\S+@\S+\.\S+$/.test(em)?'&mailto='+encodeURIComponent(em):'';
+  const out=$('#gres');
+  out.innerHTML='<section class="card mut">Mengambil data…</section>';
+  $('#gfind').disabled=true;
+  try{
+    let msg,warn='';
+    const doi=extractDoi(q);
+    if(doi){
+      msg=(await getJ(`https://api.crossref.org/works/${encodeURIComponent(doi)}?x=1${mt}`)).message;
+    }else{
+      const j=await getJ(`https://api.crossref.org/works?query.bibliographic=${encodeURIComponent(q)}&rows=5${mt}`);
+      let best=null,bs=0;
+      for(const it of j.message.items){const s=sim(q,strip((it.title||[''])[0]));if(s>bs){best=it;bs=s}}
+      if(!best||bs<0.5){out.innerHTML='<section class="card bad">Artikel tidak ditemukan. Coba tulis judul lebih lengkap, pakai DOI, atau tekan Isi manual.</section>';return}
+      msg=best;
+      if(bs<0.75)warn='Judul yang ditemukan hanya mirip dengan yang kamu ketik. Mohon dicek dulu.';
+    }
+    showRes(fromCR(msg,$('#gsc').checked),warn);
+  }catch(err){
+    out.innerHTML='<section class="card bad">Terjadi masalah: '+esc(err.message||err)+'</section>';
+  }finally{$('#gfind').disabled=false}
+}
+$('#gfind').onclick=gLookup;
+$('#gq').addEventListener('keydown',e=>{if(e.key==='Enter')gLookup()});
+
+// form manual
+const LMC={j:'Nama jurnal',b:'Penerbit',w:'Nama situs web'};
+function syncForm(){
+  const t=$('#mt').value;
+  document.querySelectorAll('#gform .fld').forEach(d=>d.hidden=!d.dataset.t.includes(t));
+  $('#lmc').textContent=LMC[t];
+}
+$('#mt').onchange=syncForm;syncForm();
+$('#gman').onclick=()=>{$('#gform').hidden=!$('#gform').hidden};
+$('#gmake').onclick=()=>{
+  const t=$('#mt').value,title=$('#mti').value.trim();
+  if(!title){alert('Isi judulnya dulu, ya.');return}
+  const au=$('#ma').value.split('\n').map(s=>s.trim()).filter(Boolean).map(s=>{
+    const i=s.indexOf(',');return i>0?{family:s.slice(0,i).trim(),given:s.slice(i+1).trim()}:{org:s}});
+  let link=$('#mu').value.trim();const d=extractDoi(link);if(d)link='https://doi.org/'+d;
+  const c=$('#mc').value.trim();
+  showRes({type:{j:'journal',b:'book',w:'web'}[t],authors:au,editors:[],
+    year:$('#my').value.trim()||'n.d.',dateExtra:t==='w'?$('#md').value.trim():'',
+    title:$('#gsc').checked?sentenceCase(title):title,container:c,publisher:t==='b'?c:'',
+    volume:t==='j'?$('#mv').value.trim():'',issue:t==='j'?$('#mi').value.trim():'',pages:t==='j'?$('#mp').value.trim():'',
+    edition:t==='b'?$('#me').value.trim():'',link},'');
+};
+
+// daftar pustaka tersimpan
+const RK='pj_refs';
+const loadR=()=>{try{return JSON.parse(localStorage.getItem(RK))||[]}catch(e){return[]}};
+const saveR=a=>{try{localStorage.setItem(RK,JSON.stringify(a))}catch(e){}};
+const sortKey=x=>x.text.replace(/^[^A-Za-z0-9]+/,'').toLowerCase();
+let shown=[];
+function addRef(html,text){const a=loadR().filter(x=>x.text!==text);a.push({html,text});saveR(a.slice(-200));renderR()}
+function renderR(){
+  shown=loadR().sort((x,y)=>sortKey(x).localeCompare(sortKey(y)));
+  $('#rn').textContent=shown.length;
+  $('#rl').innerHTML=shown.length?shown.map((x,i)=>`<div class="h"><div class="ref">${x.html}</div><div class="acts"><button class="g" data-ri="${i}">Hapus</button></div></div>`).join('')
+    :'<div class="mut" style="padding:8px 0">Belum ada. Tekan "Tambah ke daftar pustaka" di hasil APA.</div>';
+}
+$('#rl').addEventListener('click',e=>{
+  const b=e.target.closest('button[data-ri]');if(!b)return;
+  const x=shown[+b.dataset.ri];if(!x)return;
+  saveR(loadR().filter(v=>v.text!==x.text));renderR();
+});
+$('#rcp').onclick=e=>{
+  if(!shown.length)return;
+  copyRich(shown.map(x=>`<p>${x.html}</p>`).join(''),shown.map(x=>x.text).join('\n\n'),e.currentTarget);
+};
+$('#rclr').onclick=()=>{if(shown.length&&confirm('Hapus semua isi daftar pustaka?')){saveR([]);renderR()}};
+renderR();
+
+// tombol "Buat APA" dari hasil pencarian
+$('#out').addEventListener('click',e=>{
+  const b=e.target.closest('button[data-apa]');if(!b)return;
+  showTab(2);$('#gq').value=b.dataset.apa;window.scrollTo({top:0,behavior:'smooth'});gLookup();
+});
+
+
+/* ===== Ringkas AI ===== */
+//#SUM-START
+function abstractFromIndex(ix){
+  const arr=[];
+  for(const w in ix)ix[w].forEach(p=>{arr[p]=w});
+  return arr.filter(Boolean).join(' ');
+}
+function sumHtml(t){
+  return t.split('\n').map(l=>{
+    l=l.trim();if(!l)return '';
+    return l.startsWith('## ')?`<h3>${esc(l.slice(3))}</h3>`:`<p>${esc(l)}</p>`;
+  }).join('');
+}
+//#SUM-END
+let sumSrc='teks';
+function mailq(){const em=$('#em').value.trim();return /^\S+@\S+\.\S+$/.test(em)?em:''}
+async function getAbstract(){
+  const doi=extractDoi($('#sdoi').value.trim());
+  if(!doi){alert('Isi DOI yang benar dulu, ya.');return}
+  const info=$('#sinfo');info.textContent='Mengambil abstrak…';$('#sabs').disabled=true;
+  const em=mailq(),mt=em?'?mailto='+encodeURIComponent(em):'';
+  let txt='',ttl='';
+  try{
+    const j=await getJ(`https://api.openalex.org/works/doi:${encodeURIComponent(doi)}${mt}`);
+    ttl=j.display_name||'';
+    if(j.abstract_inverted_index)txt=abstractFromIndex(j.abstract_inverted_index);
+  }catch(_){}
+  if(!txt){
+    try{
+      const j=await getJ(`https://api.crossref.org/works/${encodeURIComponent(doi)}${mt}`);
+      ttl=ttl||strip((j.message.title||[''])[0]);
+      txt=strip(j.message.abstract||'').replace(/^abstract\s*/i,'');
+    }catch(_){}
+  }
+  $('#sabs').disabled=false;
+  if(!txt){info.textContent='Abstrak tidak tersedia untuk artikel ini. Unggah PDF-nya atau tempel teks sendiri.';return}
+  $('#st').value=txt;if(ttl&&!$('#sti').value)$('#sti').value=ttl;
+  sumSrc='abstrak';info.textContent='Abstrak berhasil diambil. Tekan Ringkas dengan AI.';
+}
+function loadScript(u){return new Promise((ok,no)=>{const s=document.createElement('script');s.src=u;s.onload=ok;s.onerror=()=>no(new Error('Gagal memuat pembaca PDF. Cek internet.'));document.head.appendChild(s)})}
+async function pdfText(file){
+  if(!window.pdfjsLib){
+    await loadScript('https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js');
+    pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+  }
+  const pdf=await pdfjsLib.getDocument({data:await file.arrayBuffer()}).promise;
+  let out='';
+  for(let i=1;i<=pdf.numPages&&out.length<60000;i++){
+    const tc=await (await pdf.getPage(i)).getTextContent();
+    out+=tc.items.map(x=>x.str).join(' ')+'\n';
+  }
+  return out.replace(/[ \t]+/g,' ').trim();
+}
+$('#sabs').onclick=getAbstract;
+$('#spdf').onclick=()=>$('#sfile').click();
+$('#sfile').onchange=async e=>{
+  const f=e.target.files[0];if(!f)return;
+  const info=$('#sinfo');info.textContent='Membaca PDF…';
+  try{
+    const t=await pdfText(f);
+    if(t.length<200){info.textContent='Teks di PDF tidak terbaca (mungkin hasil scan/foto). Coba tempel teksnya sendiri.';return}
+    $('#st').value=t;sumSrc='pdf';
+    if(!$('#sti').value)$('#sti').value=f.name.replace(/\.pdf$/i,'');
+    info.textContent='PDF terbaca ('+t.length.toLocaleString('id-ID')+' karakter'+(t.length>=60000?', bagian awal saja':'')+'). Tekan Ringkas dengan AI.';
+  }catch(err){info.textContent='Terjadi masalah: '+(err.message||err)}
+  e.target.value='';
+};
+$('#st').addEventListener('input',()=>{sumSrc='teks'});
+try{$('#sk').value=localStorage.getItem('pj_code')||''}catch(e){}
+
+$('#srun').onclick=async()=>{
+  const text=$('#st').value.trim();
+  if(text.length<200){alert('Teksnya masih terlalu pendek. Tempel abstrak atau isi jurnal, minimal beberapa kalimat.');return}
+  const code=$('#sk').value.trim();try{localStorage.setItem('pj_code',code)}catch(e){}
+  const out=$('#sres');out.innerHTML='<section class="card mut">Sedang merangkum… biasanya 10 sampai 30 detik.</section>';
+  $('#srun').disabled=true;
+  try{
+    let r;
+    try{
+      r=await fetch('/api/summarize',{method:'POST',headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({text,title:$('#sti').value.trim(),lang:$('#sl').value,code})});
+    }catch(_){throw new Error('Fitur ini hanya jalan di website Vercel. Kalau file dibuka langsung dari HP atau laptop, rangkuman tidak tersedia.')}
+    let j={};try{j=await r.json()}catch(_){}
+    if(r.status===404)throw new Error('Fitur rangkuman belum aktif di website ini. Pemilik web perlu memasang api/summarize.js dan API key di Vercel.');
+    if(!r.ok||!j.summary)throw new Error(j.error||('server membalas kode '+r.status));
+    const note=sumSrc==='abstrak'?'Rangkuman ini hanya berdasarkan abstrak.':sumSrc==='pdf'?'Rangkuman dibuat dari teks PDF yang kamu unggah.':'';
+    out.innerHTML=`<section class="card"><div class="sum">${sumHtml(j.summary)}</div>
+      <p class="hint">${note?note+' ':''}Rangkuman dibuat oleh AI dan bisa keliru. Cek ke jurnal aslinya sebelum dikutip.</p>
+      <div class="row"><button id="scp">Salin rangkuman</button></div></section>`;
+    $('#scp').onclick=ev=>copyRich(sumHtml(j.summary),j.summary.replace(/^## /gm,'').trim(),ev.currentTarget);
+  }catch(err){
+    out.innerHTML='<section class="card bad">'+esc(err.message||err)+'</section>';
+  }finally{$('#srun').disabled=false}
+};
+
+// tombol "Ringkas AI" dari hasil pencarian
+$('#out').addEventListener('click',e=>{
+  const b=e.target.closest('button[data-sum]');if(!b)return;
+  const it=b.closest('.item'),tt=it&&it.querySelector('b');
+  showTab(3);$('#sdoi').value=b.dataset.sum;$('#sti').value=tt?tt.textContent:'';$('#st').value='';
+  window.scrollTo({top:0,behavior:'smooth'});getAbstract();
+});
 
 $('#th').onclick=()=>{const d=document.documentElement,n=d.dataset.theme==='dark'?'light':'dark';d.dataset.theme=n;try{localStorage.setItem('pj_theme',n)}catch(e){}};
 $('#go').onclick=async()=>{
